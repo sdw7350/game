@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>해피해피무의 크리스마스</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <div id="score">점수: 0</div>
+            <div id="nickname-display"></div>
+            <div id="start-screen" class="screen">
+                <h1>해피해피무의 크리스마스</h1>
+                <p>스페이스바를 눌러 점프하세요</p>
+                <input type="text" id="nickname-input" placeholder="닉네임 입력" maxlength="10">
+                <button id="start-btn">게임 시작</button>
+            </div>
+            <div id="game-over-screen" class="screen hidden">
+                <h1>게임 오버</h1>
+                <p>점수: <span id="final-score">0</span></p>
+                <div id="leaderboard-container">
+                    <h3>명예의 전당 (Top 10)</h3>
+                    <ul id="leaderboard-list"></ul>
+                </div>
+                <div class="button-group">
+                    <button id="restart-same-btn">다시 시작 (같은 닉네임)</button>
+                    <button id="restart-new-btn">새 게임 (새 닉네임)</button>
+                </div>
+            </div>
+        </div>
+        <audio id="bgm" src="assets/bgm.ogg" loop></audio>
+        <audio id="coin-sound" src="assets/coin.mp3"></audio>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

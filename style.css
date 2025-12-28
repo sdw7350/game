@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --christmas-red: #D42426;
+    --christmas-green: #2F5233;
+    --christmas-gold: #F1D570;
+    --snow-white: #F0F5F9;
+    --dark-text: #2c3e50;
+    --soft-pink: #FFC5C5;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--christmas-green);
+    background-image: radial-gradient(circle, #4a7c59 10%, transparent 10%), radial-gradient(circle, #4a7c59 10%, transparent 10%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 8px solid var(--christmas-red);
+    width: 1024px;
+    /* Explicit width to match JS */
+    height: 600px;
+    /* Explicit height to match JS */
+}
+
+canvas {
+    display: block;
+    background: url('assets/background.png') no-repeat center center/cover;
+    width: 100%;
+    height: 100%;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 28px;
+    color: white;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#nickname-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: white;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--dark-text);
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.screen h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    color: var(--christmas-red);
+    text-shadow: 2px 2px 0px var(--christmas-green);
+    font-family: 'Poppins', sans-serif;
+}
+
+.screen p {
+    font-size: 20px;
+    color: var(--christmas-green);
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+input {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid var(--christmas-green);
+    margin: 10px;
+    width: 250px;
+    text-align: center;
+    outline: none;
+    background-color: var(--snow-white);
+}
+
+input:focus {
+    border-color: var(--christmas-red);
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    margin: 10px;
+    background-color: var(--christmas-red);
+    color: white;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s, background-color 0.2s;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #b91d1f;
+    transform: scale(1.05);
+}
+
+#leaderboard-container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid var(--christmas-gold);
+    margin-bottom: 20px;
+    width: 320px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#leaderboard-container h3 {
+    text-align: center;
+    color: var(--christmas-green);
+    margin-top: 0;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 10px;
+}
+
+#leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f9f9f9;
+}
+
+#leaderboard-list li:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+#leaderboard-list li span:nth-child(1) {
+    color: var(--christmas-red);
+    font-weight: 500;
+}
+
+#leaderboard-list li span:nth-child(2) {
+    color: var(--christmas-green);
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
